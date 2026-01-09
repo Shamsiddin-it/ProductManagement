@@ -7,21 +7,20 @@ public class Response<T>
 {
     public int StatusCode {get; set;}=0;
     public List<string> Description {get; set;}=[];
-    public T? Data {get; set;}
-    public List<T>? Datas {get; set;}
+    public List<T> Data {get; set;}=[];
 
     public Response(HttpStatusCode httpStatusCode, string message, T data)
     {
         StatusCode = (int)httpStatusCode;
         Description.Add(message);
-        Data = data;
+        Data.Add(data);
     }
     
     public Response(HttpStatusCode httpStatusCode, string message, List<T> data)
     {
         StatusCode = (int)httpStatusCode;
         Description.Add(message);
-        Datas = data;
+        Data=data;
     }
     public Response(HttpStatusCode httpStatusCode, string message)
     {
@@ -32,7 +31,7 @@ public class Response<T>
     {
         StatusCode = (int)httpStatusCode;
         Description=message;
-        Data = data;
+        Data.Add(data);
     }
     public Response(HttpStatusCode httpStatusCode, List<string> message)
     {

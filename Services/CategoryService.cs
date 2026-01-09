@@ -24,9 +24,14 @@ public class CategoryService(ApplicationDbContext applicationDbContext): ICatego
         : new Response<string>(HttpStatusCode.OK, "Category added successfully!");
     }
 
-    public Task<Response<string>> DeleteAsync(int categoryId)
+    public async Task<Response<string>> DeleteAsync(int categoryId)
     {
-        throw new NotImplementedException();
+        using var conn = _dbContext.Connection();
+        var query = "delete from categories where id=@catid";
+        var res = await conn.ExecuteAsync(query, new {catid = categoryId});
+        return res == 0
+        ? new Response<string>(HttpStatusCode.InternalServerError, "something went wrong")
+        : new Response<string>(HttpStatusCode.OK, "Deleted successfully!");
     }
 
     public async Task<Response<Category>> GetCategoryByIdAsync(int categoryId)
@@ -45,9 +50,14 @@ public class CategoryService(ApplicationDbContext applicationDbContext): ICatego
         return res.ToList();
     }
 
-    public Task<Response<string>> UpdateAsync(Category category)
+    public async Task<Response<string>> UpdateAsync(Category category)
     {
-        throw new NotImplementedException();
+        using var conn = _dbContext.Connection();
+        var query = "update categories set name=@name where id=@catid";
+        var res = await conn.ExecuteAsync(query, new {name = category.Name, catid = category.Id});
+        return res == 0
+        ? new Response<string>(HttpStatusCode.InternalServerError, "something went wrong")
+        : new Response<string>(HttpStatusCode.OK, "Updated successfully!");
     }
 
 }
